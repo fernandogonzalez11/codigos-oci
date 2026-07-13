@@ -1,0 +1,11 @@
+# ignorar...
+
+# todo
+*
+!*/
+
+# excepto archivos de C++ y otros
+!*.cpp
+!.gitignore
+!README.md
+!LICENSE
