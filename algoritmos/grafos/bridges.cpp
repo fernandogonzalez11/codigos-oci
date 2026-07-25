@@ -41,8 +41,11 @@ vector<pair<int,int>> puentes(vector<vector<int>> grafo) {
         }
     };
     
-    vis[0] = true;
-    dfs_helper(0);
+    for (int i = 0; i < n; i++) {
+        if (vis[i]) continue;
+        vis[i] = true;
+        dfs_helper(i);
+    }
 
     return puentes;
 }
@@ -73,9 +76,9 @@ vector<int> puntos_articulacion(vector<vector<int>> grafo) {
 
             menor[nodo] = min(menor[nodo], menor[vecino]);
 
-            // finalmente revisar si (nodo, vecino) es un puente
-            // menor[vecino] <= tiempo[nodo]        - back-edge
-            // menor[vecino] >  tiempo[nodo]        - puente
+            // finalmente revisar si nodo es un punto de articulación
+            // menor[vecino] < tiempo[nodo]          - back-edge
+            // menor[vecino] >=  tiempo[nodo]        - punto de articulación
             if (menor[vecino] >= tiempo[nodo]) {
                 /* es un puente */
                 pts_articulacion.push_back(nodo);
