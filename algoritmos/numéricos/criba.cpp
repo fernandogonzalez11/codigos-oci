@@ -24,10 +24,10 @@ vector<bool> get_esprimo(int hasta) {
 // Espacio: O(n)
 vector<int> get_factor(int hasta) {
     vector<int> factor(hasta+1, 1);
-    for (int i = 2; i * i <= hasta; i++) {
-        if (factor[i] == 1) {
-            for (int a = i * i; a <= hasta; a += i) {
-                factor[a] = i;
+    for (int cnt = 2; cnt * cnt <= hasta; cnt++) {
+        if (factor[cnt] == 1) {
+            for (int a = cnt * cnt; a <= hasta; a += cnt) {
+                factor[a] = cnt;
             }
         }
     }
